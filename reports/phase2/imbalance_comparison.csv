@@ -1,0 +1,9 @@
+model,imbalance handling,CV AP mean,CV AP std,seconds
+LogReg,No handling,0.557,0.1258,2.4
+LogReg,Class weights,0.7473,0.0413,6.6
+LogReg,SMOTE (10% fraud),0.7463,0.0412,4.1
+LogReg,Undersample (10% fraud),0.574,0.1121,0.4
+XGBoost,No handling,0.7786,0.0099,3.3
+XGBoost,Class weights,0.7814,0.0066,3.4
+XGBoost,SMOTE (10% fraud),0.7816,0.0026,3.8
+XGBoost,Undersample (10% fraud),0.7678,0.0147,0.9
