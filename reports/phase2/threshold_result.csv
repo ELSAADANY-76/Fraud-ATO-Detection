@@ -1,0 +1,4 @@
+setting,threshold,precision,recall,F1,TP,FP,FN,fraud_caught_eur,fraud_missed_eur,false_decline_eur,total_cost_eur,net_saving_eur
+"Phase 1 baseline (LR, 0.5)",0.5,0.0662,0.8919,0.1232,66,931,8,5378.78,2348.89,9310.0,11658.89,-3931.22
+XGBoost @ recall-90% target,0.0003,0.0167,0.9595,0.0329,71,4169,3,7664.19,63.48,41690.0,41753.48,-34025.81
+XGBoost @ cost-optimal,0.5,0.8485,0.7568,0.8,56,10,18,5089.4,2638.27,100.0,2738.27,4989.4

@@ -30,7 +30,10 @@ Source: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 - NumPy
 - Matplotlib
 - Seaborn
-- Scikit-learn
+- Scikit-learn, imbalanced-learn
+- XGBoost
+- SHAP
+- FastAPI (scoring API)
 - GitHub
 
 ## 📁 Project Structure
@@ -58,9 +61,11 @@ Fraud-ATO-Detection/
 
 | Name | Role |
 |---|---|
-| Selim | Project Member |
-| Lojain | Project Member |
-| Ammar | Project Member |
+| Selim | Models and tuning (Phase 2), preprocessing and baseline (Phase 1) |
+| Lojain | Threshold, SHAP, drift (Phase 2), EDA and repo (Phase 1) |
+| Ammar | Scoring API and demo (Phase 2), business cost (Phase 1) |
+
+Details: `docs/Contribution_Log.md`.
 
 ## 📅 Project Phases
 
@@ -77,6 +82,27 @@ Fraud-ATO-Detection/
 - Explainable AI using SHAP or LIME.
 - Robustness and data drift testing.
 - Fraud detection scoring API.
+
+#### Phase 2 results (test period, unseen data)
+
+| | Phase 1 baseline | Phase 2 final (XGBoost) |
+|---|---:|---:|
+| Average precision | 0.761 | 0.800 |
+| Precision / Recall | 6.6% / 89.2% | 84.8% / 75.7% |
+| Honest customers blocked | 931 | 10 |
+| Net saving vs no model | EUR -3,931 | EUR +4,989 |
+
+| Notebook / file | Content | Owner |
+|---|---|---|
+| `notebooks/03_Model_Comparison.ipynb` | Class weights vs resampling, tuning (TimeSeriesSplit), LR / RF / XGBoost / Isolation Forest | Selim |
+| `notebooks/04_Threshold_SHAP_Drift.ipynb` | Cost-optimal threshold, SHAP (FP, FN, every blocked txn), drift and evasion tests | Lojain |
+| `notebooks/05_Scoring_API_Demo.ipynb`, `src/api.py` | FastAPI scoring service, end-to-end demo on unseen data | Ammar |
+| `src/fraud_utils.py` | Shared data split, features and business-cost functions | |
+| `reports/phase2/Phase2_Report.md` | Phase 2 report (results, deployment, limitations, ethics) | All |
+
+**Run it:** put `creditcard.csv` in `MyDrive/Fraud-ATO-Detection./data/`, then open notebooks 03 → 04 → 05 in Colab and *Run all*.
+Locally: `pip install -r requirements.txt`, put the CSV in `data/raw/`, run the notebooks, then
+`uvicorn api:app --app-dir src` and open http://localhost:8000/docs.
 
 ## 📌 Course Information
 

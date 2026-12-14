@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dataset (download from Kaggle, not committed)
+data/raw/*.csv
+data/processed/*.csv
+models/*.joblib
+models/*.json
