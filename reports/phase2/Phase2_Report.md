@@ -85,7 +85,7 @@ Mean average precision over 3 time-ordered folds of the **training** data:
 | Model | Why we chose it | Best settings found |
 |---|---|---|
 | Logistic Regression | Simple, explainable baseline (Phase 1) | C = 0.001 |
-| Random Forest | Robust tree ensemble; course's suggested comparison | 150 trees, min_samples_leaf 3, sqrt features, balanced_subsample |
+| Random Forest | Robust tree ensemble; course's suggested comparison | 100 trees on 30% of rows each, max_depth 12, min_samples_leaf 5, sqrt features, balanced_subsample (light grid for free Colab) |
 | **XGBoost** | Course's preferred model for labelled fraud; handles imbalance via `scale_pos_weight` | 400 trees, depth 6, lr 0.05, min_child_weight 5, scale_pos_weight ≈ 568 |
 | Isolation Forest | Anomaly detector for when labels are missing | 300 trees, max_samples 4096, max_features 0.5 |
 
@@ -95,12 +95,12 @@ Mean average precision over 3 time-ordered folds of the **training** data:
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Phase 1 baseline (LR + raw Time) | – | 0.761 | 0.986 | 0.066 | 0.892 | 0.123 | 931 | 8 | −3,931 | – |
 | Logistic Regression (tuned) | 0.765 | 0.773 | 0.986 | 0.966 | 0.378 | 0.544 | 1 | 46 | 296 | 0.003 |
-| Random Forest | 0.783 | **0.809** | 0.961 | 0.963 | 0.703 | **0.813** | 2 | 22 | 3,824 | 0.038 |
+| Random Forest | 0.780 | **0.811** | 0.967 | 0.915 | 0.730 | **0.812** | 5 | 20 | 4,042 | 0.037 |
 | **XGBoost (final)** | **0.784** | 0.800 | **0.988** | 0.849 | **0.757** | 0.800 | 10 | 18 | **4,989** | 0.005 |
 | Isolation Forest (no labels) | 0.176 | 0.086 | 0.960 | 0.136 | 0.284 | 0.183 | 134 | 53 | −1,036 | 0.035 |
 
 **Choice of final model:** we choose by **cross-validated AP on training data** (XGBoost 0.784 vs Random Forest
-0.783), not by the test score, so the test set stays a fair final exam. XGBoost also has the best money result,
+0.780), not by the test score, so the test set stays a fair final exam. XGBoost also has the best money result,
 the highest recall and is 7× faster per prediction than Random Forest, which matters for real-time payments.
 
 **Isolation Forest:** it ranks well overall (ROC-AUC 0.96) but its top alerts are mostly unusual honest payments,
