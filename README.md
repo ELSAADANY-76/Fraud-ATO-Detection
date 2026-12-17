@@ -101,7 +101,7 @@ Details: `docs/Contribution_Log.md`.
 | `reports/phase2/Phase2_Report.md` | Phase 2 report (results, deployment, limitations, ethics) | All |
 
 **Run it:** put `creditcard.csv` in `MyDrive/Fraud-ATO-Detection./data/`, then open notebooks 03 → 04 → 05 in Colab and *Run all*.
-Locally: `pip install -r requirements.txt`, put the CSV in `data/raw/`, run the notebooks, then
+Locally: `pip install -r requirements.txt`, put the CSV in `data/raw/`, run the notebooks (or, for the API only, `python src/train_final.py`, about 1 minute), then
 `uvicorn api:app --app-dir src` and open http://localhost:8000/docs.
 
 ## 📌 Course Information
